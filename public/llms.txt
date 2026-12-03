@@ -1,0 +1,8 @@
+# You Just Need Postgres
+
+> An interactive explanation of how PostgreSQL can consolidate tools such as Redis, Elasticsearch, MongoDB, and Kafka using Postgres features and extensions.
+
+- [Interactive website](https://youjustneedpostgres.com/)
+- [Source code](https://github.com/olucasandrade/youjustneedpostgres)
+
+Topics include pgvector, PostGIS, TimescaleDB, queues, caching, search, and database consolidation. JavaScript is required for the simulator.
