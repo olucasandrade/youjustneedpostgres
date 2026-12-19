@@ -25,16 +25,14 @@ export function AIAgents() {
           simultaneously.
         </p>
         <p>
-          With Postgres:{" "}
-          <strong className="text-electric">one command</strong>. Fork it, test
-          it, done.
+          With Postgres, prepare a sanitized template and disconnect its sessions. Then create a temporary database from the template.
         </p>
         <div className="border border-dark-border rounded-lg p-4 sm:p-6 bg-dark-card/50">
           <code className="text-electric text-xs sm:text-sm">
             <span className="text-muted"># Fork the entire database for AI agent testing</span>
             <br />
             <span className="text-amber">CREATE DATABASE</span> agent_sandbox{" "}
-            <span className="text-amber">WITH TEMPLATE</span> production;
+            <span className="text-amber">WITH TEMPLATE</span> sanitized_template;
             <br />
             <span className="text-muted"># Agent does its thing...</span>
             <br />

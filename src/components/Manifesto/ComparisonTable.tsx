@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { comparisons } from "../../comparisons";
 import { motion } from "framer-motion";
 
 interface Row {
@@ -7,19 +8,22 @@ interface Row {
   postgres: string;
   same: boolean;
   algo: string;
+  scenario?: string;
 }
 
 const rows: Row[] = [
   {
     need: "Full-text search",
     tool: "Elasticsearch",
-    postgres: "tsvector + pg_search / BM25",
+    scenario: "search",
+    postgres: "tsvector and tsquery",
     same: true,
-    algo: "BM25",
+    algo: "GIN and ts_rank",
   },
   {
     need: "Vector / AI search",
     tool: "Pinecone, Weaviate",
+    scenario: "vectors",
     postgres: "pgvector + pgvectorscale",
     same: true,
     algo: "HNSW / DiskANN",
@@ -27,23 +31,25 @@ const rows: Row[] = [
   {
     need: "Caching",
     tool: "Redis",
+    scenario: "cache",
     postgres: "UNLOGGED TABLE + pooling",
     same: true,
-    algo: "In-memory",
+    algo: "Rebuildable cache",
   },
   {
     need: "Documents / JSON",
     tool: "MongoDB",
     postgres: "JSONB with GIN indexes",
     same: true,
-    algo: "Same indexing",
+    algo: "GIN",
   },
   {
     need: "Message queue",
     tool: "Kafka, RabbitMQ",
-    postgres: "LISTEN/NOTIFY + pg_partman",
+    scenario: "queue",
+    postgres: "Logged jobs table",
     same: true,
-    algo: "For most use cases",
+    algo: "SKIP LOCKED",
   },
   {
     need: "Time-series",
@@ -93,12 +99,14 @@ export function ComparisonTable() {
               Postgres can do it
             </th>
             <th className="text-center py-3 px-3 sm:px-4 text-text-dim font-normal uppercase tracking-wider text-[10px] sm:text-xs">
-              Same algo?
+              Implementation
             </th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, i) => (
+          {rows.map((row, i) => {
+            const comparison = comparisons.find((entry) => entry.scenario === row.scenario);
+            return (
             <motion.tr
               key={row.need}
               initial={{ opacity: 0, x: -20 }}
@@ -116,7 +124,7 @@ export function ComparisonTable() {
               onMouseLeave={() => setHoveredRow(null)}
             >
               <td className="py-2.5 px-3 sm:px-4 text-text-bright font-medium">
-                {row.need}
+                {comparison ? <a className="underline" href={comparison.path}>{row.need}</a> : row.need}
               </td>
               <td className="py-2.5 px-3 sm:px-4 text-text-dim line-through decoration-danger/40">
                 {row.tool}
@@ -134,7 +142,8 @@ export function ComparisonTable() {
                 )}
               </td>
             </motion.tr>
-          ))}
+            );
+          })}
         </tbody>
       </table>
     </div>
