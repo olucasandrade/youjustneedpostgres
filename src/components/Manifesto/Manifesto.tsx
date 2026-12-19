@@ -51,15 +51,12 @@ export function Manifesto() {
             POSTGRES DOES WHAT THEY DO.
           </h2>
           <p className="text-text-dim mb-10 text-sm sm:text-base">
-            With the same algorithms. Not "close enough." The{" "}
-            <em>same fuck*ng algorithms</em>.
+            Here’s what you can run in Postgres, and where a dedicated tool still earns its keep.
           </p>
           <ComparisonTable />
           <a href="https://www.tigerdata.com/blog/pgvector-is-now-as-fast-as-pinecone-at-75-less-cost" className="underline underline-offset-5" target="_blank">
             <p className="mt-6 text-xs sm:text-sm text-text-dim text-center">
-              <span className="text-electric">pgvectorscale</span> outperforms
-              Pinecone by <strong className="text-amber-bright">28x</strong> at{" "}
-              <strong className="text-amber-bright">75% less cost</strong>.
+              Tiger Data reported 28× lower p95 latency against Pinecone’s s1 index at 99% recall on 50 million embeddings, with an estimated 75% lower cost for that comparison.
             </p>
           </a>
         </motion.div>

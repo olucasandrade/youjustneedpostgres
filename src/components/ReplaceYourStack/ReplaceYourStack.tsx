@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Highlight, themes } from "prism-react-renderer";
+import { comparisons } from "../../comparisons";
 import { scenarios, type Scenario } from "../../data/scenarios";
 import { TerminalWindow } from "../TerminalWindow";
 
-export function ReplaceYourStack() {
-  const [active, setActive] = useState<Scenario | null>(null);
+export function ReplaceYourStack({ initialScenario = null }: { initialScenario?: Scenario | null }) {
+  const [active, setActive] = useState<Scenario | null>(initialScenario);
 
   return (
     <section className="py-20 sm:py-32 px-4 sm:px-6 relative">
@@ -54,7 +55,7 @@ export function ReplaceYourStack() {
         </motion.div>
 
         {/* Active scenario */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {active && (
             <motion.div
               key={active.id}
@@ -63,14 +64,17 @@ export function ReplaceYourStack() {
               exit={{ opacity: 0, y: -10, height: 0 }}
               transition={{ duration: 0.4, ease: "easeInOut" }}
             >
-              <div className="mb-4 flex items-center gap-3">
+              <div className="mb-4 flex flex-wrap items-center gap-3">
                 <span className="text-xs uppercase tracking-widest text-muted">
-                  Replaces:
+                  Compared with:
                 </span>
-                <span className="text-sm text-danger line-through">
+                <span className="text-sm text-text-dim">
                   {active.replaces}
                 </span>
               </div>
+              {comparisons.filter((entry) => entry.scenario === active.id && active.id !== initialScenario?.id).map((entry) => (
+                <a key={entry.path} className="mb-4 inline-block text-electric underline" href={entry.path}>Open the comparison</a>
+              ))}
               <TerminalWindow
                 title={`psql — ${active.label.toLowerCase()}`}
                 className="glow-blue-strong"

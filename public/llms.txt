@@ -3,6 +3,10 @@
 > An interactive explanation of how PostgreSQL can consolidate tools such as Redis, Elasticsearch, MongoDB, and Kafka using Postgres features and extensions.
 
 - [Interactive website](https://youjustneedpostgres.com/)
+- [Postgres cache example](https://youjustneedpostgres.com/postgres-vs-redis/)
+- [Postgres job queue example](https://youjustneedpostgres.com/postgres-job-queue/)
+- [Postgres full-text search](https://youjustneedpostgres.com/postgres-vs-elasticsearch/)
+- [Postgres vector search](https://youjustneedpostgres.com/postgres-vector-search/)
 - [Source code](https://github.com/olucasandrade/youjustneedpostgres)
 
-Topics include pgvector, PostGIS, TimescaleDB, queues, caching, search, and database consolidation. JavaScript is required for the simulator.
+Topics include pgvector, PostGIS, TimescaleDB, queues, caching, search, and database consolidation. The SQL examples are readable without JavaScript. The simulator uses JavaScript.

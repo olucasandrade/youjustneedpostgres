@@ -27,10 +27,9 @@ FROM posts,
 WHERE to_tsvector('english', content) @@ query
 ORDER BY rank DESC;
 
--- BM25 ranking. Same algorithm Elasticsearch uses.
--- No JVM. No heap tuning. No cluster to manage.`,
+-- ts_rank provides PostgreSQL’s built-in relevance scoring.`,
     comment:
-      "Same BM25 ranking algorithm. Zero additional infrastructure.",
+      "Start with built-in Postgres search for text already in your database. Consider a dedicated search service for independent scaling or advanced search requirements.",
   },
   {
     id: "vectors",
@@ -55,18 +54,16 @@ FROM embeddings
 ORDER BY vec <=> $1::vector
 LIMIT 10;
 
--- HNSW index. Same algorithm. 28x faster than Pinecone.
--- 75% less cost. (Source: Timescale benchmarks)`,
+-- Measure latency and recall with your vectors and filters.`,
     comment:
-      "pgvector + pgvectorscale: HNSW indexing, 28x faster, 75% cheaper.",
+      "Choose pgvector when vector search belongs alongside your relational data. Measure recall, index build time and latency before committing at scale.",
   },
   {
     id: "queue",
     label: "I need a message queue",
     icon: "",
     replaces: "Kafka / RabbitMQ",
-    sql: `-- You don't need Kafka.
--- (For most use cases. Be honest with yourself.)
+    sql: `-- NOTIFY wakes up connected listeners. Store jobs in a table for durability.
 
 -- Producer: notify listeners
 SELECT pg_notify(
@@ -101,7 +98,7 @@ WHERE id = (
   LIMIT 1
 ) RETURNING *;`,
     comment:
-      "LISTEN/NOTIFY for pub/sub. SKIP LOCKED for job queues. No broker needed.",
+      "A logged table with SKIP LOCKED can serve a transactional job queue. Add retries and recover stalled jobs. Use an event broker when independent consumers need retained events and replay.",
   },
   {
     id: "timeseries",
@@ -178,9 +175,9 @@ WHERE key = 'user:42:profile'
 DELETE FROM cache WHERE expires_at < now();
 
 -- Pair with PgBouncer for connection pooling.
--- Sub-millisecond reads on indexed lookups.`,
+-- Benchmark indexed reads under your expected load.`,
     comment:
-      "UNLOGGED tables skip WAL for speed. Add PgBouncer for pooling. Done.",
+      "An unlogged Postgres table can serve a rebuildable cache. PostgreSQL truncates it after a crash and does not replicate its contents to standbys. Use Redis when you need its eviction policies or independent scaling.",
   },
   {
     id: "cron",
