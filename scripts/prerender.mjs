@@ -1,13 +1,29 @@
 import { shareCard } from './share-card.mjs';
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderPage, comparisons, scenarios, siteUrl } from "../dist-ssr/renderPage.js";
 
-// Cloudflare posts a stable preview alias for non-production branches.
+// Match Wrangler's Workers Builds preview alias construction.
+const workerName = "youjustneedpostgres";
+function workersPreviewAlias(branch) {
+  const normalized = branch.replace(/[^a-zA-Z0-9-]/g, "-").replace(/-+/g, "-")
+    .replace(/^-+|-+$/g, "").toLowerCase();
+  if (!/^[a-z](?:[a-z0-9-]*[a-z0-9])?$/.test(normalized)) return undefined;
+
+  const available = 63 - workerName.length - 1;
+  if (normalized.length <= available) return normalized;
+
+  const suffix = createHash("sha256").update(branch).digest("hex").slice(0, 4);
+  return `${normalized.slice(0, available - suffix.length - 1)}-${suffix}`;
+}
+
 const workersBranch = process.env.WORKERS_CI_BRANCH;
-const previewAlias = workersBranch?.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const imageOrigin = process.env.WORKERS_CI === "1" && workersBranch !== "main" && previewAlias
-  ? `https://${previewAlias}-youjustneedpostgres.lafdesouza2002.workers.dev`
+const previewAlias = process.env.WORKERS_CI === "1" && workersBranch && workersBranch !== "main"
+  ? workersPreviewAlias(workersBranch)
+  : undefined;
+const imageOrigin = previewAlias
+  ? `https://${previewAlias}-${workerName}.lafdesouza2002.workers.dev`
   : siteUrl;
 
 const output = existsSync("dist/client/index.html") ? "dist/client" : "dist";
