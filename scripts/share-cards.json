@@ -1,0 +1,22 @@
+{
+  "home": {
+    "path": "/share/home.3e5ef18f312f.png",
+    "alt": "YOU JUST NEED POSTGRES · Explore what one database can do"
+  },
+  "postgres-vs-redis": {
+    "path": "/share/postgres-vs-redis.4b5f595c6c6e.png",
+    "alt": "Replace Redis for caching? · Try cache reads and expiry in Postgres"
+  },
+  "postgres-job-queue": {
+    "path": "/share/postgres-job-queue.f5f7242ad168.png",
+    "alt": "Queue jobs in Postgres? · Try a queue with SKIP LOCKED"
+  },
+  "postgres-vs-elasticsearch": {
+    "path": "/share/postgres-vs-elasticsearch.2abd5b859281.png",
+    "alt": "Postgres or Elasticsearch? · Try full-text search in Postgres"
+  },
+  "postgres-vector-search": {
+    "path": "/share/postgres-vector-search.d4222ffc62d8.png",
+    "alt": "Vector search with pgvector · Try nearest-neighbor search in Postgres"
+  }
+}
