@@ -1,0 +1,46 @@
+{
+  "name": "YOU JUST NEED POSTGRES",
+  "domain": "youjustneedpostgres.com",
+  "colors": [
+    "#0c1420",
+    "#202e40",
+    "#9ed4fd",
+    "#f4f9ff"
+  ],
+  "manifest": "scripts/share-cards.json",
+  "public": "public",
+  "cards": {
+    "home": {
+      "title": "YOU JUST NEED POSTGRES",
+      "detail": "Explore what one database can do",
+      "mark": "database",
+      "art": "public/og-image.png",
+      "crop": [
+        559,
+        122,
+        643,
+        201
+      ]
+    },
+    "postgres-vs-redis": {
+      "title": "Replace Redis for caching?",
+      "detail": "Try cache reads and expiry in Postgres",
+      "mark": "CACHE"
+    },
+    "postgres-job-queue": {
+      "title": "Queue jobs in Postgres?",
+      "detail": "Try a queue with SKIP LOCKED",
+      "mark": "queue"
+    },
+    "postgres-vs-elasticsearch": {
+      "title": "Postgres or Elasticsearch?",
+      "detail": "Try full-text search in Postgres",
+      "mark": "search"
+    },
+    "postgres-vector-search": {
+      "title": "Vector search with pgvector",
+      "detail": "Try nearest-neighbor search in Postgres",
+      "mark": "network"
+    }
+  }
+}

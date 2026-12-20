@@ -1,3 +1,4 @@
+import { shareCard } from './share-card.mjs';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderPage, comparisons, scenarios, siteUrl } from "../dist-ssr/renderPage.js";
@@ -9,12 +10,16 @@ const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;
 
 for (const page of [null, ...comparisons]) {
   const path = page?.path ?? "/";
-  let html = template.replace('<div id="root"></div>', () => `<div id="root">${renderPage(path)}</div>`);
+  const cardKey = page ? path.replace(/^\/|\/$/g, "") : "home";
+  let html = template
+    .replace(/<!-- share-card:start -->[\s\S]*?<!-- share-card:end -->/,
+      () => shareCard(cardKey, siteUrl, escape))
+    .replace('<div id="root"></div>', () => `<div id="root">${renderPage(path)}</div>`);
   if (page) {
     const scenario = scenarios.find((entry) => entry.id === page.scenario);
     html = html
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(page.title)} · You Just Need Postgres</title>`)
-      .replace(/(name="(?:title|description)"|property="(?:og|twitter):(?:title|description)")\s+content="[^"]*"/g, (_match, attr) =>
+      .replace(/(name="(?:title|description)"|property="og:(?:title|description)"|name="twitter:(?:title|description)")\s+content="[^"]*"/g, (_match, attr) =>
         `${attr} content="${escape(attr.includes("description") ? scenario.comment : page.title)}"`)
       .replace(/((?:href|content)="https:\/\/youjustneedpostgres\.com)\/"/g, `$1${path}"`)
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify({
